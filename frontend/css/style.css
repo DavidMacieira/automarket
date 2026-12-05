@@ -1,0 +1,609 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+
+/* =========================================
+   1. VARIÁVEIS
+========================================= */
+
+:root {
+    --primary-color: #142438;
+    --secondary-color: #263C52;
+    --accent-color: #668096;
+    --border-color: #CBD5DD;          /* ligeiramente mais escuro: os campos eram quase invisíveis */
+    --background-color: #F5F7F9;
+    --white-color: #FFFFFF;
+    --text-color: #142438;
+    --text-secondary: #4B6277;        /* contraste AA sobre o fundo claro (antes #668096 ≈ 3.6:1) */
+    --placeholder-color: #7A8B9A;     /* antes #A0ABB5 (≈ 2.4:1, ilegível) */
+    --error-color: #B42318;
+    --error-bg: #FEF3F2;
+    --focus-ring: rgba(102, 128, 150, 0.28);
+
+    --radius: 8px;
+    --header-height: 85px;
+}
+
+/* =========================================
+   2. RESET
+========================================= */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.5;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+/* =========================================
+   3. HEADER
+   Passa a ficar sobre o layout (absolute),
+   o que elimina os cálculos com margens negativas.
+========================================= */
+
+.header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 10;
+
+    width: 100%;
+    height: var(--header-height);
+
+    display: flex;
+    align-items: center;
+    padding: 0 6%;
+
+    background: transparent;
+}
+
+.logo {
+    font-family: 'Manrope', sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--primary-color);
+    text-decoration: none;
+    letter-spacing: -1px;
+    border-radius: 4px;
+}
+
+.logo span {
+    color: var(--accent-color);
+}
+
+.logo:focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 4px;
+}
+
+/* =========================================
+   4. LAYOUT PRINCIPAL
+========================================= */
+
+.login-container {
+    position: relative;
+    display: flex;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    padding: calc(var(--header-height) + 20px) 5% 40px;
+    gap: 50px;
+
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* =========================================
+   5. FORMULÁRIO
+========================================= */
+
+.login-form-section {
+    position: relative;
+    z-index: 2;
+
+    flex: 0 0 42%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-content {
+    width: 100%;
+    max-width: 430px;
+}
+
+.login-label {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+}
+
+.login-content h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(30px, 3vw, 40px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.15;
+    margin-bottom: 12px;
+    text-wrap: balance;
+}
+
+.login-description {
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin-bottom: 32px;
+    max-width: 38ch;
+}
+
+/* =========================================
+   6. CAMPOS DO FORMULÁRIO
+========================================= */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text-color);
+}
+
+.form-group input {
+    width: 100%;
+    height: 52px;
+    padding: 0 16px;
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+
+    background-color: var(--white-color);
+    color: var(--text-color);
+
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;                  /* 16px evita o zoom automático do iOS ao focar */
+
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:hover {
+    border-color: var(--accent-color);
+}
+
+.form-group input:focus {
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 4px var(--focus-ring);
+}
+
+.form-group input::placeholder {
+    color: var(--placeholder-color);
+}
+
+/* Autofill do browser sem o fundo amarelo/azul */
+.form-group input:-webkit-autofill,
+.form-group input:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--text-color);
+    box-shadow: 0 0 0 1000px var(--white-color) inset;
+}
+
+/* ---- Estado de erro (adicionar a classe .has-error ao .form-group) ---- */
+
+.form-group.has-error input {
+    border-color: var(--error-color);
+    background-color: var(--error-bg);
+}
+
+.form-group.has-error input:focus {
+    box-shadow: 0 0 0 4px rgba(180, 35, 24, 0.18);
+}
+
+.error-message {
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--error-color);
+}
+
+/* ---- Campo de palavra-passe com botão mostrar/esconder (opcional) ---- */
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 56px;
+}
+
+.toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    transform: translateY(-50%);
+
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.toggle-password:hover {
+    color: var(--primary-color);
+    background-color: var(--background-color);
+}
+
+.toggle-password:focus-visible {
+    outline: 3px solid var(--focus-ring);
+}
+
+/* ---- Linha "Esqueceu-se da palavra-passe?" (opcional) ---- */
+
+.form-extras {
+    display: flex;
+    justify-content: flex-end;
+    margin: -6px 0 22px;
+    font-size: 13px;
+}
+
+.form-extras a {
+    color: var(--text-secondary);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.form-extras a:hover {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+/* =========================================
+   7. BOTÃO DE LOGIN
+========================================= */
+
+.login-button {
+    width: 100%;
+    height: 52px;
+
+    border: none;
+    border-radius: var(--radius);
+
+    background-color: var(--primary-color);
+    color: var(--white-color);
+
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.login-button:hover {
+    background-color: var(--secondary-color);
+    box-shadow: 0 8px 20px rgba(20, 36, 56, 0.18);
+}
+
+.login-button:active {
+    transform: scale(0.99);
+    box-shadow: none;
+}
+
+.login-button:focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 3px;
+}
+
+.login-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* =========================================
+   8. REGISTO
+========================================= */
+
+.register-text {
+    margin-top: 24px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.register-text a {
+    color: var(--primary-color);
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 3px;
+}
+
+.register-text a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.register-text a:focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
+}
+
+/* =========================================
+   9. ÁREA VISUAL DIREITA
+   Ocupa toda a altura (top: 0), sem a margem
+   branca que aparecia por cima e por baixo.
+========================================= */
+
+.login-image-section {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+
+    width: 58%;
+    overflow: hidden;
+    z-index: 1;
+}
+
+/* =========================================
+   10. FUNDO AZUL COM CORTE DIAGONAL
+========================================= */
+
+.image-background {
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(ellipse at 70% 85%, rgba(102, 128, 150, 0.22), transparent 60%),
+        var(--primary-color);
+
+    clip-path: polygon(
+        18% 0,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+}
+
+/* =========================================
+   11. TEXTO PROMOCIONAL
+   Etiqueta e título agora partilham o mesmo
+   alinhamento à esquerda (antes estavam
+   desalinhados, cada um colado a um lado).
+========================================= */
+
+.image-background span,
+.image-background h2 {
+    position: absolute;
+    left: 30%;
+    right: 6%;
+
+    color: var(--white-color);
+    z-index: 2;
+}
+
+.image-background span {
+    top: calc(var(--header-height) + 10px);
+
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.image-background h2 {
+    top: calc(var(--header-height) + 42px);
+
+    max-width: 420px;
+
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(28px, 2.6vw, 42px);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+    text-wrap: balance;
+}
+
+/* =========================================
+   12. AUTOMÓVEL G-WAGON
+   Contido dentro do painel (antes saía a 108%
+   e era cortado no limite direito).
+========================================= */
+
+.car-image {
+    position: absolute;
+    left: 4%;
+    bottom: 6%;
+    top: auto;
+
+    width: 92%;
+    max-width: none;
+    height: auto;
+    max-height: 58%;
+
+    object-fit: contain;
+    object-position: center bottom;
+
+    z-index: 3;
+
+    filter: drop-shadow(0 28px 22px rgba(0, 0, 0, 0.35));
+}
+
+/* =========================================
+   13. ECRÃS GRANDES
+========================================= */
+
+@media (min-width: 1600px) {
+
+    .login-content {
+        max-width: 460px;
+    }
+
+    .login-image-section {
+        width: 56%;
+    }
+
+}
+
+/* =========================================
+   14. RESPONSIVIDADE - TABLETS
+========================================= */
+
+@media (max-width: 900px) {
+
+    .login-container {
+        gap: 25px;
+    }
+
+    .login-form-section {
+        flex-basis: 48%;
+    }
+
+    .login-image-section {
+        width: 52%;
+    }
+
+    .image-background span,
+    .image-background h2 {
+        left: 28%;
+    }
+
+    .image-background h2 {
+        font-size: 24px;
+        max-width: 280px;
+    }
+
+    .car-image {
+        width: 100%;
+        left: 0;
+        bottom: 8%;
+        max-height: 45%;
+    }
+
+}
+
+/* =========================================
+   15. RESPONSIVIDADE - TELEMÓVEIS
+========================================= */
+
+@media (max-width: 650px) {
+
+    :root {
+        --header-height: 70px;
+    }
+
+    .login-container {
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding: calc(var(--header-height) + 10px) 6% 40px;
+    }
+
+    .login-form-section {
+        flex: 1;
+        align-items: flex-start;
+    }
+
+    .login-image-section {
+        display: none;
+    }
+
+    .login-content {
+        max-width: 100%;
+    }
+
+    .login-content h1 {
+        font-size: 32px;
+    }
+
+    .login-description {
+        font-size: 14px;
+        max-width: none;
+    }
+
+}
+
+/* =========================================
+   16. ECRÃS BAIXOS (portáteis pequenos)
+========================================= */
+
+@media (max-height: 700px) and (min-width: 651px) {
+
+    .login-description {
+        margin-bottom: 22px;
+    }
+
+    .form-group {
+        margin-bottom: 14px;
+    }
+
+    .car-image {
+        max-height: 50%;
+    }
+
+}
+
+/* =========================================
+   17. REGISTO
+========================================= */
+
+#register-form .form-group {
+    margin-bottom: 14px;
+}
+
+#register-form .form-group input {
+    height: 48px;
+}
+
+#register-form .login-button {
+    margin-top: 6px;
+}
+
+/* =========================================
+   18. ACESSIBILIDADE
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+
+}

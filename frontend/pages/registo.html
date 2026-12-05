@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AutoMarket | Criar Conta</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <a href="login.html" class="logo">
+            AutoMarket<span>.</span>
+        </a>
+    </header>
+
+    <main class="login-container">
+
+        <!-- ÁREA DO REGISTO -->
+        <section class="login-form-section">
+
+            <div class="login-content">
+
+                <span class="login-label">
+                    JUNTE-SE À AUTOMARKET
+                </span>
+
+                <h1>Crie a sua conta.</h1>
+
+                <p class="login-description">
+                    Comece a explorar o mundo automóvel
+                    e descubra o seu próximo automóvel.
+                </p>
+
+                <form id="register-form">
+
+                    <div class="form-group">
+                        <label for="name">Nome completo</label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="O seu nome"
+                            autocomplete="name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Endereço de email</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="exemplo@gmail.com"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Palavra-passe</label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Crie uma palavra-passe"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirm-password">
+                            Confirmar palavra-passe
+                        </label>
+
+                        <input
+                            type="password"
+                            id="confirm-password"
+                            name="confirm-password"
+                            placeholder="Repita a palavra-passe"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="login-button">
+                        Criar conta
+                    </button>
+
+                </form>
+
+                <p class="register-text">
+                    Já tem conta?
+                    <a href="login.html">Iniciar sessão</a>
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- ÁREA VISUAL -->
+        <section class="login-image-section">
+
+            <div class="image-background">
+
+                <span>
+                    O SEU PRÓXIMO AUTOMÓVEL COMEÇA AQUI
+                </span>
+
+                <h2>
+                    Encontre o carro que combina consigo.
+                </h2>
+
+            </div>
+
+            <img
+                src="../assets/hero.png"
+                alt="Mercedes-Benz G-Wagon"
+                class="car-image"
+            >
+
+        </section>
+
+    </main>
+
+</body>
+</html>
