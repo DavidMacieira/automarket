@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AutoMarket – Compre e venda automóveis</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="../css/home.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" class="logo">Auto<span>Market</span></a>
+    <nav class="actions">
+      <button class="btn ghost" id="btn-mine" hidden>Os meus anúncios</button>
+      <button class="btn primary" id="btn-new">Anunciar carro</button>
+      <a class="btn ghost" id="btn-login" href="login.html">Entrar</a>
+      <button class="btn ghost" id="btn-logout" hidden></button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Comprar e vender automóveis</p>
+      <h1>Encontre o seu próximo automóvel.</h1>
+      <form class="filters" id="filters" role="search">
+        <label>Pesquisa<input id="f-q" type="search" placeholder="Marca ou modelo"></label>
+        <label>Preço máximo (€)<input id="f-max" type="number" min="0" placeholder="Ex.: 20000"></label>
+        <label>Combustível
+          <select id="f-fuel"><option value="">Todos</option><option>Gasolina</option><option>Diesel</option><option>Híbrido</option><option>Elétrico</option></select>
+        </label>
+        <label>Ordenar
+          <select id="f-sort"><option value="new">Mais recentes</option><option value="asc">Preço ↑</option><option value="desc">Preço ↓</option></select>
+        </label>
+      </form>
+    </section>
+
+    <section class="list">
+      <div class="list-head"><h2 id="list-title">Anúncios</h2><span id="count"></span></div>
+      <div class="grid" id="grid"></div>
+    </section>
+  </main>
+
+  <dialog id="modal">
+    <form id="car-form" method="dialog">
+      <h2 id="modal-title">Novo anúncio</h2>
+      <input type="hidden" id="c-id">
+      <div class="row">
+        <label>Marca<input id="c-brand" required maxlength="30"></label>
+        <label>Modelo<input id="c-model" required maxlength="40"></label>
+      </div>
+      <div class="row">
+        <label>Ano<input id="c-year" type="number" min="1950" max="2027" required></label>
+        <label>Quilómetros<input id="c-km" type="number" min="0" required></label>
+      </div>
+      <div class="row">
+        <label>Combustível
+          <select id="c-fuel"><option>Gasolina</option><option>Diesel</option><option>Híbrido</option><option>Elétrico</option></select>
+        </label>
+        <label>Preço (€)<input id="c-price" type="number" min="0" required></label>
+      </div>
+      <label>Contacto (telefone ou email)<input id="c-contact" required></label>
+      <label>URL da fotografia (opcional)<input id="c-img" type="url" placeholder="https://..."></label>
+      <div class="modal-actions">
+        <button type="button" class="btn ghost" id="c-cancel">Cancelar</button>
+        <button type="submit" class="btn primary">Guardar anúncio</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <footer class="footer">© 2026 AutoMarket</footer>
+  <script src="../js/home.js"></script>
+</body>
+</html>
