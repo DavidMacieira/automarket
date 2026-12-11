@@ -1,0 +1,8 @@
+# Dependências do Node.js
+node_modules/
+
+# Variáveis de ambiente e credenciais
+.env
+
+# Ficheiros enviados pelos utilizadores
+uploads/
