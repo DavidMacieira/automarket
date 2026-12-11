@@ -461,3 +461,32 @@ input {
     }
 
 }
+
+
+/* ---------- Ícone de perfil ---------- */
+
+.profile-link {
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--ink);
+  text-decoration: none;
+
+  border-radius: 2px;
+
+  transition:
+    background 180ms ease,
+    color 180ms ease;
+}
+
+.profile-link:hover {
+  background: var(--paper-deep);
+  color: var(--accent);
+}
+
+.profile-link svg {
+  display: block;
+}
