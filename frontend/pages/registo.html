@@ -1,20 +1,22 @@
-
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-PT">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>AutoMarket | Criar Conta</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/registo.css">
 </head>
 
 <body>
 
     <header class="header">
-        <a href="login.html" class="logo">
+        <a href="index.html" class="logo">
             AutoMarket<span>.</span>
         </a>
     </header>
@@ -33,25 +35,58 @@
                 <h1>Crie a sua conta.</h1>
 
                 <p class="login-description">
-                    Comece a explorar o mundo automóvel
-                    e descubra o seu próximo automóvel.
+                    Preencha os seus dados para criar uma conta
+                    e começar a explorar o mundo automóvel.
                 </p>
 
-                <form id="register-form">
+                <form
+                    id="register-form"
+                    method="POST"
+                    enctype="multipart/form-data"
+                >
 
+                    <!-- Nome completo -->
                     <div class="form-group">
-                        <label for="name">Nome completo</label>
+                        <label for="nome">Nome completo</label>
 
                         <input
                             type="text"
-                            id="name"
-                            name="name"
-                            placeholder="O seu nome"
+                            id="nome"
+                            name="nome"
+                            placeholder="O seu nome completo"
                             autocomplete="name"
                             required
                         >
                     </div>
 
+                    <!-- Data de nascimento -->
+                    <div class="form-group">
+                        <label for="data_nascimento">Data de nascimento</label>
+
+                        <input
+                            type="date"
+                            id="data_nascimento"
+                            name="data_nascimento"
+                            autocomplete="bday"
+                            required
+                        >
+                    </div>
+
+                    <!-- Morada -->
+                    <div class="form-group">
+                        <label for="morada">Morada</label>
+
+                        <input
+                            type="text"
+                            id="morada"
+                            name="morada"
+                            placeholder="Rua, número, código postal e localidade"
+                            autocomplete="street-address"
+                            required
+                        >
+                    </div>
+
+                    <!-- Email -->
                     <div class="form-group">
                         <label for="email">Endereço de email</label>
 
@@ -65,6 +100,72 @@
                         >
                     </div>
 
+                    <!-- Telefone -->
+                    <div class="form-group">
+                        <label for="telefone">Número de telefone</label>
+
+                        <input
+                            type="tel"
+                            id="telefone"
+                            name="telefone"
+                            placeholder="+351 912 345 678"
+                            autocomplete="tel"
+                            maxlength="20"
+                            required
+                        >
+                    </div>
+
+                    <!-- Género -->
+                    <div class="form-group">
+                        <label for="genero">Género</label>
+
+                        <select
+                            id="genero"
+                            name="genero"
+                            required
+                        >
+                            <option value="" disabled selected>
+                                Selecione uma opção
+                            </option>
+
+                            <option value="Masculino">Masculino</option>
+                            <option value="Feminino">Feminino</option>
+                            <option value="Outro">Outro</option>
+                            <option value="Prefiro não indicar">
+                                Prefiro não indicar
+                            </option>
+                        </select>
+                    </div>
+
+                    <!-- Fotografia -->
+                    <div class="form-group">
+                        <label for="fotografia">Fotografia de perfil</label>
+
+                        <input
+                            type="file"
+                            id="fotografia"
+                            name="fotografia"
+                            accept="image/*"
+                            required
+                        >
+                    </div>
+
+                    <!-- Documento de identificação -->
+                    <div class="form-group">
+                        <label for="documento">
+                            Documento de identificação
+                        </label>
+
+                        <input
+                            type="file"
+                            id="documento"
+                            name="documento"
+                            accept=".pdf,.jpg,.jpeg,.png"
+                            required
+                        >
+                    </div>
+
+                    <!-- Palavra-passe -->
                     <div class="form-group">
                         <label for="password">Palavra-passe</label>
 
@@ -79,6 +180,7 @@
                         >
                     </div>
 
+                    <!-- Confirmação da palavra-passe -->
                     <div class="form-group">
                         <label for="confirm-password">
                             Confirmar palavra-passe
@@ -95,9 +197,24 @@
                         >
                     </div>
 
-                    <button type="submit" class="login-button">
-                        Criar conta
-                    </button>
+                    <!-- Botões -->
+                    <div class="form-buttons">
+
+                        <button
+                            type="reset"
+                            class="clear-button"
+                        >
+                            Limpar campos
+                        </button>
+
+                        <button
+                            type="submit"
+                            class="login-button"
+                        >
+                            Criar conta
+                        </button>
+
+                    </div>
 
                 </form>
 

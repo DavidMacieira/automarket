@@ -1,76 +1,143 @@
 <!DOCTYPE html>
 <html lang="pt-PT">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AutoMarket – Compre e venda automóveis</title>
-  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="../css/home.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Descubra automóveis e encontre o seu próximo carro no AutoMarket.">
+
+    <title>AutoMarket | Encontre o seu próximo automóvel</title>
+
+    <!-- Tipografia -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif&display=swap"
+        rel="stylesheet">
+
+    <!-- Estilos e JavaScript -->
+    <link rel="stylesheet" href="../css/home.css">
+    <script src="../js/home.js" defer></script>
 </head>
+
 <body>
-  <header class="topbar">
-    <a href="index.html" class="logo">Auto<span>Market</span></a>
-    <nav class="actions">
-      <button class="btn ghost" id="btn-mine" hidden>Os meus anúncios</button>
-      <button class="btn primary" id="btn-new">Anunciar carro</button>
-      <a class="btn ghost" id="btn-login" href="login.html">Entrar</a>
-      <button class="btn ghost" id="btn-logout" hidden></button>
-    </nav>
-  </header>
 
-  <main>
-    <section class="hero">
-      <p class="eyebrow">Comprar e vender automóveis</p>
-      <h1>Encontre o seu próximo automóvel.</h1>
-      <form class="filters" id="filters" role="search">
-        <label>Pesquisa<input id="f-q" type="search" placeholder="Marca ou modelo"></label>
-        <label>Preço máximo (€)<input id="f-max" type="number" min="0" placeholder="Ex.: 20000"></label>
-        <label>Combustível
-          <select id="f-fuel"><option value="">Todos</option><option>Gasolina</option><option>Diesel</option><option>Híbrido</option><option>Elétrico</option></select>
-        </label>
-        <label>Ordenar
-          <select id="f-sort"><option value="new">Mais recentes</option><option value="asc">Preço ↑</option><option value="desc">Preço ↓</option></select>
-        </label>
-      </form>
-    </section>
+    <!-- Cabeçalho -->
+    <header class="topbar">
 
-    <section class="list">
-      <div class="list-head"><h2 id="list-title">Anúncios</h2><span id="count"></span></div>
-      <div class="grid" id="grid"></div>
-    </section>
-  </main>
+        <a href="index.html" class="logo">
+            Auto<span>Market</span>
+        </a>
 
-  <dialog id="modal">
-    <form id="car-form" method="dialog">
-      <h2 id="modal-title">Novo anúncio</h2>
-      <input type="hidden" id="c-id">
-      <div class="row">
-        <label>Marca<input id="c-brand" required maxlength="30"></label>
-        <label>Modelo<input id="c-model" required maxlength="40"></label>
-      </div>
-      <div class="row">
-        <label>Ano<input id="c-year" type="number" min="1950" max="2027" required></label>
-        <label>Quilómetros<input id="c-km" type="number" min="0" required></label>
-      </div>
-      <div class="row">
-        <label>Combustível
-          <select id="c-fuel"><option>Gasolina</option><option>Diesel</option><option>Híbrido</option><option>Elétrico</option></select>
-        </label>
-        <label>Preço (€)<input id="c-price" type="number" min="0" required></label>
-      </div>
-      <label>Contacto (telefone ou email)<input id="c-contact" required></label>
-      <label>URL da fotografia (opcional)<input id="c-img" type="url" placeholder="https://..."></label>
-      <div class="modal-actions">
-        <button type="button" class="btn ghost" id="c-cancel">Cancelar</button>
-        <button type="submit" class="btn primary">Guardar anúncio</button>
-      </div>
-    </form>
-  </dialog>
+        <nav class="navigation" aria-label="Navegação principal">
+            <a href="#anuncios">Automóveis</a>
+            <a href="registo.html">Criar conta</a>
+            <a href="login.html" class="btn-login">Entrar</a>
+        </nav>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <footer class="footer">© 2026 AutoMarket</footer>
-  <script src="../js/home.js"></script>
+    </header>
+
+
+    <main>
+
+        <!-- Apresentação principal -->
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <p class="eyebrow">O próximo automóvel começa aqui</p>
+
+                <h1>
+                    Encontre o carro
+                    <span>certo para si.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Explore diferentes automóveis, compare oportunidades
+                    e descubra aquele que procura.
+                </p>
+
+                <a href="#anuncios" class="hero-button">
+                    Explorar automóveis
+                    <span aria-hidden="true">↘</span>
+                </a>
+
+            </div>
+
+            <div class="hero-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=85"
+                    alt="Automóvel desportivo"
+                >
+
+                <span class="image-caption">AutoMarket — Mobilidade à sua escolha</span>
+
+            </div>
+
+        </section>
+
+
+        <!-- Anúncios de automóveis -->
+        <section class="cars-section" id="anuncios">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">Descubra oportunidades</p>
+                    <h2>Automóveis em destaque</h2>
+                </div>
+
+                <p class="section-description">
+                    Explore alguns dos automóveis disponíveis.
+                </p>
+
+            </div>
+
+
+            <!-- Pesquisa de automóveis -->
+            <div class="search-area">
+
+                <label for="searchInput">Pesquisar automóvel</label>
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Pesquise por marca ou modelo..."
+                >
+
+            </div>
+
+
+            <!-- Os anúncios serão apresentados pelo JavaScript -->
+            <div class="cars-grid" id="carsContainer">
+
+            </div>
+
+            <p class="results-count" id="resultsCount" aria-live="polite"></p>
+
+        </section>
+
+    </main>
+
+
+    <!-- Rodapé -->
+    <footer class="footer">
+
+        <a href="index.html" class="logo">
+            Auto<span>Market</span>
+        </a>
+
+        <p>
+            Encontre o automóvel certo para o seu próximo caminho.
+        </p>
+
+        <span class="copyright">
+            © 2026 AutoMarket | Trabalho de Computação Distribuída
+        </span>
+
+    </footer>
+
 </body>
 </html>

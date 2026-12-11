@@ -1,0 +1,461 @@
+/* =========================================
+   AUTOMARKET — REGISTO
+   Identidade visual partilhada com home.css
+========================================= */
+
+/* Variáveis */
+:root {
+    --ink: #142438;
+    --ink-soft: #263c52;
+    --muted: #5a6672;
+    --paper: #eff1f1;
+    --paper-deep: #dde2e4;
+    --rule: #d3d9dc;
+    --field: #7a858e;
+    --accent: #668096;
+    --danger: #b42318;
+
+    --serif: "Instrument Serif", Georgia, serif;
+    --sans: "Inter", system-ui, sans-serif;
+
+    --edge: clamp(20px, 5vw, 72px);
+}
+
+/* =========================================
+   RESET
+========================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 15px/1.55 var(--sans);
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: inherit;
+}
+
+:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   CABEÇALHO
+========================================= */
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    min-height: 68px;
+    padding: 8px var(--edge);
+
+    border-bottom: 1px solid var(--rule);
+}
+
+.logo {
+    font: 400 30px/1 var(--serif);
+    letter-spacing: -.01em;
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+/* =========================================
+   ÁREA PRINCIPAL
+========================================= */
+
+.login-container {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+    align-items: start;
+    gap: clamp(40px, 7vw, 100px);
+
+    width: min(1280px, calc(100% - 2 * var(--edge)));
+    margin: 0 auto;
+    padding: 65px 0 90px;
+}
+
+/* =========================================
+   FORMULÁRIO
+========================================= */
+
+.login-form-section {
+    width: 100%;
+}
+
+.login-content {
+    width: 100%;
+}
+
+.login-label {
+    display: block;
+    margin-bottom: 18px;
+
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.login-content h1 {
+    font: 400 clamp(48px, 6vw, 72px)/.98 var(--serif);
+    letter-spacing: -.02em;
+}
+
+.login-description {
+    max-width: 48ch;
+    margin-top: 18px;
+    margin-bottom: 38px;
+
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* =========================================
+   GRELHA DOS CAMPOS
+========================================= */
+
+#register-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px 28px;
+}
+
+/* Cada campo */
+.form-group {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.form-group label {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* Campos de texto */
+.form-group input:not([type="file"]) {
+    width: 100%;
+    min-height: 48px;
+    padding: 0;
+
+    border: 0;
+    border-bottom: 1px solid var(--field);
+    border-radius: 0;
+
+    background: transparent;
+    color: var(--ink);
+
+    font: 400 15px var(--sans);
+
+    outline: none;
+    transition: border-color 160ms ease;
+}
+
+.form-group input::placeholder {
+    color: #8a949c;
+}
+
+.form-group input:focus {
+    border-color: var(--ink);
+    box-shadow: 0 1px 0 var(--ink);
+}
+
+/* Data de nascimento */
+.form-group input[type="date"] {
+    cursor: pointer;
+}
+
+/* Seleção do género */
+.form-group select {
+    width: 100%;
+    min-height: 48px;
+    padding: 0;
+
+    border: 0;
+    border-bottom: 1px solid var(--field);
+    border-radius: 0;
+
+    background: transparent;
+    color: var(--ink);
+
+    font: 400 15px var(--sans);
+
+    cursor: pointer;
+    outline: none;
+}
+
+.form-group select:focus {
+    border-color: var(--ink);
+    box-shadow: 0 1px 0 var(--ink);
+}
+
+/* =========================================
+   CARREGAMENTO DE FICHEIROS
+========================================= */
+
+.form-group input[type="file"] {
+    width: 100%;
+    min-height: 48px;
+    padding: 9px 0;
+
+    border: 0;
+    border-bottom: 1px solid var(--field);
+
+    background: transparent;
+    color: var(--muted);
+
+    font: 400 12px var(--sans);
+    cursor: pointer;
+}
+
+.form-group input[type="file"]::file-selector-button {
+    margin-right: 10px;
+    padding: 7px 10px;
+
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+
+    background: var(--paper-deep);
+    color: var(--ink);
+
+    font: 500 12px var(--sans);
+    cursor: pointer;
+}
+
+.form-group input[type="file"]::file-selector-button:hover {
+    background: var(--rule);
+}
+
+/* =========================================
+   BOTÕES
+========================================= */
+
+.form-buttons {
+    display: flex;
+    grid-column: 1 / -1;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.form-buttons button {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 50px;
+    padding: 12px 20px;
+
+    border: 1px solid var(--ink);
+    border-radius: 2px;
+
+    font: 500 14px var(--sans);
+    cursor: pointer;
+
+    transition: background 160ms ease, color 160ms ease;
+}
+
+/* Limpar */
+.clear-button {
+    background: transparent;
+    color: var(--ink);
+}
+
+.clear-button:hover {
+    background: var(--paper-deep);
+}
+
+/* Criar conta */
+#register-form .login-button {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+#register-form .login-button:hover {
+    background: var(--ink-soft);
+    border-color: var(--ink-soft);
+}
+
+/* =========================================
+   LIGAÇÃO PARA LOGIN
+========================================= */
+
+.register-text {
+    margin-top: 28px;
+
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+}
+
+.register-text a {
+    margin-left: 4px;
+
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--rule);
+    text-underline-offset: 4px;
+}
+
+.register-text a:hover {
+    text-decoration-color: var(--ink);
+}
+
+/* =========================================
+   ÁREA VISUAL
+========================================= */
+
+.login-image-section {
+    position: sticky;
+    top: 35px;
+    min-width: 0;
+    margin-top: 65px;
+}
+
+.image-background {
+    position: relative;
+    display: flex;
+    min-height: 430px;
+    flex-direction: column;
+    justify-content: space-between;
+
+    overflow: hidden;
+    padding: 28px;
+
+    background: var(--paper-deep);
+}
+
+.image-background span {
+    position: relative;
+    z-index: 1;
+
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.image-background h2 {
+    position: relative;
+    z-index: 1;
+
+    max-width: 10ch;
+
+    font: 400 clamp(40px, 4vw, 60px)/.98 var(--serif);
+    letter-spacing: -.02em;
+}
+
+.car-image {
+    display: block;
+    width: 110%;
+    max-width: none;
+    height: auto;
+    margin: -25px 0 0 -5%;
+
+    object-fit: contain;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 950px) {
+
+    .login-container {
+        grid-template-columns: 1fr;
+        gap: 55px;
+
+        width: min(680px, calc(100% - 2 * var(--edge)));
+    }
+
+    .login-image-section {
+        position: relative;
+        top: auto;
+        width: 100%;
+        margin-top: 0;
+    }
+
+    .image-background {
+        min-height: 350px;
+    }
+
+    .car-image {
+        width: 100%;
+        margin: -20px 0 0;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .header {
+        min-height: 62px;
+    }
+
+    .login-container {
+        width: calc(100% - 40px);
+        padding: 45px 0 60px;
+    }
+
+    .login-content h1 {
+        font-size: 56px;
+    }
+
+    #register-form {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .form-buttons {
+        flex-direction: column;
+    }
+
+    .form-buttons button {
+        width: 100%;
+    }
+
+    .image-background {
+        min-height: 280px;
+        padding: 22px;
+    }
+
+    .image-background h2 {
+        font-size: 46px;
+    }
+}
+
+/* =========================================
+   ACESSIBILIDADE
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
+}
