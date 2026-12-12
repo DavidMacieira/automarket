@@ -5,9 +5,6 @@ const mysql = require("mysql2");
 require("dotenv").config({
     path: require("path").join(__dirname, "../.env")
 });
-console.log("DB_HOST:", process.env.DB_HOST);
-console.log("DB_USER:", process.env.DB_USER);
-console.log("DB_NAME:", process.env.DB_NAME);
 // Criar a ligação à base de dados
 const connection = mysql.createConnection({
     host: process.env.DB_HOST,

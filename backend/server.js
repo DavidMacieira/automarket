@@ -1,8 +1,19 @@
-// Importar o Express
+// Carregar as variáveis de ambiente
+require("dotenv").config({
+    path: require("path").join(__dirname, ".env")
+});
+
+// Importar os módulos necessários
 const express = require("express");
+const cors = require("cors");
+const session = require("express-session");
+const MySQLStore = require("express-mysql-session")(session);
 
 // Importar a ligação à base de dados
 const db = require("./config/database");
+
+// Importar as rotas dos utilizadores
+const utilizadoresRoutes = require("./routes/utilizadoresRoutes");
 
 // Criar a aplicação Express
 const app = express();
@@ -10,19 +21,57 @@ const app = express();
 // Definir a porta do servidor
 const PORT = 3000;
 
-// Permitir receber dados em formato JSON
-app.use(express.json());
+// Permitir comunicação entre frontend e backend
+app.use(cors({
+    origin: [
+        "http://127.0.0.1:5500",
+        "http://localhost:5500"
+    ],
+    credentials: true
+}));
 
-// Rota principal para testar o servidor
+// Permitir receber dados JSON
+app.use(express.json());
+// Permitir receber dados de formulários
+app.use(express.urlencoded({ extended: true }));
+
+// Configurar o armazenamento das sessões no MySQL
+const sessionStore = new MySQLStore({
+    host: process.env.DB_HOST,
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_NAME
+});
+
+// Configurar as sessões dos utilizadores
+app.use(session({
+    key: "automarket_session",
+    secret: process.env.SESSION_SECRET,
+    store: sessionStore,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+        httpOnly: true,
+        secure: false,
+        sameSite: "lax",
+        maxAge: 1000 * 60 * 60 * 2
+    }
+}));
+
+// Ligar as rotas dos utilizadores
+app.use("/api/utilizadores", utilizadoresRoutes);
+
+// Rota principal
 app.get("/", (req, res) => {
     res.json({
         mensagem: "API AutoMarket a funcionar!"
     });
 });
 
-// Rota para testar a ligação à base de dados
+// Testar a ligação à base de dados
 app.get("/api/teste-db", (req, res) => {
     db.query("SELECT 1", (error) => {
+
         if (error) {
             return res.status(500).json({
                 mensagem: "Erro na ligação à base de dados."
