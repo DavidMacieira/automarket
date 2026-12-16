@@ -35,6 +35,15 @@ app.use(express.json());
 // Permitir receber dados de formulários
 app.use(express.urlencoded({ extended: true }));
 
+app.use((req, res, next) => {
+    console.log("Método:", req.method);
+    console.log("URL:", req.url);
+    console.log("Content-Type:", req.headers["content-type"]);
+    console.log("Body recebido:", req.body);
+
+    next();
+});
+
 // Configurar o armazenamento das sessões no MySQL
 const sessionStore = new MySQLStore({
     host: process.env.DB_HOST,

@@ -1,19 +1,16 @@
-// Importar o Express
 const express = require("express");
-
-// Importar o Multer
 const upload = require("../middleware/upload");
+const verificarAutenticacao = require("../middleware/authMiddleware");
 
-// Importar as funções do controller
 const {
     registarUtilizador,
-    iniciarSessao
+    iniciarSessao,
+    obterPerfil
 } = require("../controllers/utilizadoresController");
 
-// Criar o router
 const router = express.Router();
 
-// Rota para registar utilizadores
+// Registo de utilizadores
 router.post(
     "/registo",
     upload.fields([
@@ -23,8 +20,10 @@ router.post(
     registarUtilizador
 );
 
-// Rota para iniciar sessão
+// Login
 router.post("/login", iniciarSessao);
 
-// Exportar as rotas
+// Consultar perfil (apenas utilizadores autenticados)
+router.get("/perfil", verificarAutenticacao, obterPerfil);
+
 module.exports = router;

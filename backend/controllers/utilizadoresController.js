@@ -173,8 +173,55 @@ const iniciarSessao = async (req, res) => {
         });
     }
 };
+// Consultar os dados do utilizador autenticado
+const obterPerfil = async (req, res) => {
+
+    try {
+
+        // Obter o ID através da sessão
+        const userId = req.session.userId;
+
+        // Procurar o utilizador na base de dados
+        const [utilizadores] = await db.promise().query(
+            `SELECT
+                U_ID,
+                U_nome,
+                U_data_nascimento,
+                U_morada,
+                U_email,
+                U_telefone,
+                U_genero,
+                U_fotografia,
+                U_documento,
+                U_data_registo
+            FROM Utilizadores
+            WHERE U_ID = ?`,
+            [userId]
+        );
+
+        // Verificar se o utilizador existe
+        if (utilizadores.length === 0) {
+            return res.status(404).json({
+                mensagem: "Utilizador não encontrado."
+            });
+        }
+
+        // Devolver os dados
+        return res.status(200).json(utilizadores[0]);
+
+    } catch (error) {
+
+        console.error("Erro ao consultar perfil:", error);
+
+        return res.status(500).json({
+            mensagem: "Não foi possível carregar o perfil."
+        });
+    }
+};
 
 module.exports={
     registarUtilizador,
-    iniciarSessao
+    iniciarSessao,
+    obterPerfil
 };
+
