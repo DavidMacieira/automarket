@@ -92,3 +92,15 @@ I_principal BOOLEAN NOT NULL DEFAULT FALSE,
 foreign key (A_ID) 	REFERENCES Anuncios (A_ID)
 );
 DESCRIBE Imagens_Anuncios;
+
+-- Limpeza da base de dados porque acabou a fase de testes
+DELETE FROM Imagens_Anuncios WHERE I_ID > 0;
+DELETE FROM Anuncios WHERE A_ID > 0;
+DELETE FROM Utilizadores WHERE U_ID > 0;
+
+-- Reniciei os identificadores
+ALTER TABLE Utilizadores AUTO_INCREMENT = 1;
+ALTER TABLE Anuncios AUTO_INCREMENT = 1;
+ALTER TABLE Imagens_Anuncios AUTO_INCREMENT = 1;
+
+SELECT * FROM utilizadores;
