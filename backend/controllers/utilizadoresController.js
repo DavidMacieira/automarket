@@ -4,6 +4,8 @@ const db = require("../config/database");
 // Importar bcrypt para proteger as palavras-passe
 const bcrypt = require("bcrypt");
 
+const path = require("path");
+
 // Registar um novo utilizador
 const registarUtilizador = async (req, res) => {
 
@@ -105,13 +107,7 @@ const registarUtilizador = async (req, res) => {
     }
 };
 
-// Exportar a função
-module.exports = {
-    registarUtilizador
-};
-
-
-//Agora o login do utiulizador 
+//Login do Utilizador 
 
 const iniciarSessao = async (req, res) => {
 
@@ -219,9 +215,146 @@ const obterPerfil = async (req, res) => {
     }
 };
 
+// Consultar a fotografia do utilizador autenticado
+const obterFotografia = async (req, res) => {
+
+    try {
+
+        // Obter o ID do utilizador através da sessão
+        const userId = req.session.userId;
+
+        // Procurar a fotografia na base de dados
+        const [utilizadores] = await db.promise().query(
+            "SELECT U_fotografia FROM Utilizadores WHERE U_ID = ?",
+            [userId]
+        );
+
+        // Verificar se o utilizador existe
+        if (utilizadores.length === 0 || !utilizadores[0].U_fotografia) {
+            return res.status(404).json({
+                mensagem: "Fotografia não encontrada."
+            });
+        }
+
+        // Construir o caminho da fotografia
+        const caminhoFotografia = path.join(
+            __dirname,
+            "..",
+            "uploads",
+            "photos",
+            utilizadores[0].U_fotografia
+        );
+
+        const caminhoResolvido = path.resolve(caminhoFotografia);
+const pastaFotografias = path.resolve(__dirname, "..", "uploads", "photos");
+
+if (!caminhoResolvido.startsWith(pastaFotografias + path.sep)) {
+    return res.status(400).json({
+        mensagem: "Caminho da fotografia inválido."
+    });
+}
+
+        // Enviar a fotografia
+        return res.sendFile(caminhoResolvido);
+
+    } catch (error) {
+
+        console.error("Erro ao consultar fotografia:", error);
+
+        return res.status(500).json({
+            mensagem: "Não foi possível carregar a fotografia."
+        });
+    }
+};
+
+// Consultar o documento de identificação do utilizador autenticado
+const obterDocumento = async (req, res) => {
+
+    try {
+
+        // Obter o ID do utilizador através da sessão
+        const userId = req.session.userId;
+
+        // Procurar o documento na base de dados
+        const [utilizadores] = await db.promise().query(
+            "SELECT U_documento FROM Utilizadores WHERE U_ID = ?",
+            [userId]
+        );
+
+        // Verificar se o utilizador tem documento
+        if (utilizadores.length === 0 || !utilizadores[0].U_documento) {
+            return res.status(404).json({
+                mensagem: "Documento não encontrado."
+            });
+        }
+
+        // Construir o caminho do documento
+        const caminhoDocumento = path.join(
+            __dirname,
+            "..",
+            "uploads",
+            "documents",
+            utilizadores[0].U_documento
+        );
+
+        // Resolver o caminho completo
+        const caminhoResolvido = path.resolve(caminhoDocumento);
+
+        const pastaDocumentos = path.resolve(
+            __dirname,
+            "..",
+            "uploads",
+            "documents"
+        );
+
+        // Garantir que o ficheiro está dentro da pasta permitida
+        if (!caminhoResolvido.startsWith(pastaDocumentos + path.sep)) {
+            return res.status(400).json({
+                mensagem: "Caminho do documento inválido."
+            });
+        }
+
+        // Enviar o documento
+        return res.sendFile(caminhoResolvido);
+
+    } catch (error) {
+
+        console.error("Erro ao consultar documento:", error);
+
+        return res.status(500).json({
+            mensagem: "Não foi possível carregar o documento."
+        });
+    }
+};
+// Terminar a sessão do utilizador autenticado
+const terminarSessao = (req, res) => {
+
+    // Destruir a sessão atual
+    req.session.destroy((error) => {
+
+        if (error) {
+            console.error("Erro ao terminar sessão:", error);
+
+            return res.status(500).json({
+                mensagem: "Não foi possível terminar a sessão."
+            });
+        }
+
+        // Remover o cookie da sessão
+        res.clearCookie("automarket_session");
+
+        return res.status(200).json({
+            mensagem: "Sessão terminada com sucesso!"
+        });
+    });
+};
+
 module.exports={
     registarUtilizador,
     iniciarSessao,
-    obterPerfil
+    obterPerfil,
+    obterFotografia,
+    obterDocumento,
+    terminarSessao
 };
 

@@ -1,6 +1,10 @@
 // Obter o formulário de registo
 const formulario = document.getElementById("register-form");
 
+// Obter os campos das palavras-passe
+const password = document.getElementById("password");
+const confirmarPassword = document.getElementById("confirm-password");
+
 // Verificar se o formulário existe
 if (formulario) {
 
@@ -10,6 +14,26 @@ if (formulario) {
         // Impedir o comportamento normal do formulário
         evento.preventDefault();
 
+        // Verificar se as palavras-passe coincidem
+        if (password.value !== confirmarPassword.value) {   // Verificar se as palavras-passe coincidem
+            alert("As palavras-passe não coincidem.");
+            confirmarPassword.focus();
+            return;
+        }
+
+        // Verificar se a data de nascimento não é futura, se for posterior à data atual, mostrar um alerta e impedir o envio do formulário
+        const dataNascimento = new Date(
+            document.getElementById("data_nascimento").value
+        );
+
+        const hoje = new Date();
+        hoje.setHours(0, 0, 0, 0);
+
+        if (dataNascimento > hoje) {
+            alert("A data de nascimento não pode ser futura.");
+            return;
+        }
+
         // Obter todos os dados e ficheiros do formulário
         const dadosFormulario = new FormData(formulario);
 
@@ -17,7 +41,7 @@ if (formulario) {
 
             // Enviar os dados para a API
             const resposta = await fetch(
-                "http://localhost:3000/api/utilizadores/registo",
+                "http://127.0.0.1:3000/api/utilizadores/registo",
                 {
                     method: "POST",
                     body: dadosFormulario
