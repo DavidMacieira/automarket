@@ -102,5 +102,8 @@ DELETE FROM Utilizadores WHERE U_ID > 0;
 ALTER TABLE Utilizadores AUTO_INCREMENT = 1;
 ALTER TABLE Anuncios AUTO_INCREMENT = 1;
 ALTER TABLE Imagens_Anuncios AUTO_INCREMENT = 1;
+ALTER TABLE sessions auto_increment =1;  -- esta tabela surgiu automaticamente por causa do sistema de sessões que implementei no backend
 
 SELECT * FROM utilizadores;
+
+SELECT * FROM Imagens_Anuncios;

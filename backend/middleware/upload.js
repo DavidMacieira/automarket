@@ -6,12 +6,15 @@ const fs = require("fs");
 // Definir a localização dos ficheiros enviados
 const uploadPath = path.join(__dirname, "../uploads");
 
-// Criar as pastas caso ainda não existam
+// Definir as pastas para cada tipo de ficheiro
 const photosPath = path.join(uploadPath, "photos");
 const documentsPath = path.join(uploadPath, "documents");
+const anunciosPath = path.join(uploadPath, "anuncios");
 
+// Criar as pastas caso ainda não existam
 fs.mkdirSync(photosPath, { recursive: true });
 fs.mkdirSync(documentsPath, { recursive: true });
+fs.mkdirSync(anunciosPath, { recursive: true });
 
 // Configurar onde os ficheiros serão guardados
 const storage = multer.diskStorage({
@@ -21,8 +24,13 @@ const storage = multer.diskStorage({
 
         if (file.fieldname === "fotografia") {
             callback(null, photosPath);
+
         } else if (file.fieldname === "documento") {
             callback(null, documentsPath);
+
+        } else if (file.fieldname === "imagens") {
+            callback(null, anunciosPath);
+
         } else {
             callback(new Error("Campo de ficheiro inválido."));
         }
@@ -41,7 +49,7 @@ const storage = multer.diskStorage({
 // Aceitar apenas os formatos permitidos
 const fileFilter = (req, file, callback) => {
 
-    if (file.fieldname === "fotografia") {
+    if (file.fieldname === "fotografia" || file.fieldname === "imagens") {
 
         const formatosImagem = [
             "image/jpeg",

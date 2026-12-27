@@ -544,3 +544,378 @@ button {
     object-fit: cover;
     border-radius: 50%;
 }
+
+
+/* =====================================================
+   AutoMarket — Secção de anúncios e modal
+===================================================== */
+
+
+/* ---------- Botão adicionar automóvel ---------- */
+
+.add-car-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    min-height: 44px;
+    padding: 0 18px;
+
+    border: 1px solid var(--ink);
+    border-radius: 3px;
+
+    background: var(--ink);
+    color: white;
+
+    font-size: 12px;
+    font-weight: 500;
+
+    transition:
+        background 200ms ease,
+        transform 200ms ease;
+}
+
+.add-car-button span {
+    font-size: 19px;
+    font-weight: 300;
+}
+
+.add-car-button:hover {
+    background: var(--ink-soft);
+    transform: translateY(-2px);
+}
+
+
+/* ---------- Área dos meus automóveis ---------- */
+
+.my-cars-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.empty-cars-message {
+    grid-column: 1 / -1;
+    padding: 35px 20px;
+
+    border: 1px dashed var(--rule);
+    border-radius: 4px;
+
+    color: var(--muted);
+    text-align: center;
+    font-size: 13px;
+}
+
+
+/* ---------- Estrutura do modal ---------- */
+
+.car-modal {
+    width: min(680px, calc(100% - 32px));
+    max-height: 85vh;
+    margin: auto;
+    padding: 0;
+
+    border: 1px solid rgba(255, 255, 255, .6);
+    border-radius: 18px;
+
+    background: rgba(248, 249, 249, .96);
+    color: var(--ink);
+
+    box-shadow: 0 25px 100px rgba(0, 0, 0, .22);
+
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+
+.car-modal::backdrop {
+    background: rgba(12, 22, 32, .48);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+
+/* Animação de entrada */
+
+.car-modal[open] {
+    animation: modal-entrance 300ms ease forwards;
+}
+
+@keyframes modal-entrance {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* ---------- Conteúdo do modal ---------- */
+
+.modal-content {
+    padding: 38px 42px;
+}
+
+.modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--rule);
+}
+
+.modal-header h2 {
+    font: 400 39px/1.1 var(--serif);
+    letter-spacing: -.02em;
+}
+
+.modal-header h2 span {
+    color: var(--accent);
+}
+
+.modal-description {
+    max-width: 380px;
+    margin-top: 12px;
+
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+
+/* ---------- Botão fechar ---------- */
+
+.modal-close {
+    display: flex;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+
+    align-items: center;
+    justify-content: center;
+
+    border: 0;
+    border-radius: 50%;
+
+    background: rgba(20, 36, 56, .07);
+    color: var(--ink);
+
+    font-size: 25px;
+    font-weight: 300;
+
+    transition:
+        background 180ms ease,
+        transform 180ms ease;
+}
+
+.modal-close:hover {
+    background: rgba(20, 36, 56, .13);
+    transform: rotate(90deg);
+}
+
+
+/* ---------- Secções do formulário ---------- */
+
+.form-section {
+    padding: 27px 0;
+    border-bottom: 1px solid var(--rule);
+}
+
+.form-section h3 {
+    margin-bottom: 20px;
+
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .04em;
+}
+
+
+/* ---------- Grelha dos campos ---------- */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.form-field {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-field label {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 13px;
+
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+
+    background: rgba(255, 255, 255, .72);
+    color: var(--ink);
+
+    font: 400 12px var(--sans);
+
+    transition:
+        border-color 180ms ease,
+        box-shadow 180ms ease,
+        background 180ms ease;
+}
+
+.form-field textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(102, 128, 150, .12);
+}
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+    color: #a0a9af;
+}
+
+.form-field input[type="file"] {
+    padding: 10px;
+    cursor: pointer;
+}
+
+.form-field small {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+
+/* ---------- Mensagens do formulário ---------- */
+
+.form-message {
+    min-height: 20px;
+    margin-top: 16px;
+
+    font-size: 12px;
+}
+
+.form-message.error {
+    color: #b33a3a;
+}
+
+.form-message.success {
+    color: #36734b;
+}
+
+
+/* ---------- Botões de ação ---------- */
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+
+    padding-top: 24px;
+}
+
+.cancel-button,
+.submit-car-button {
+    min-height: 44px;
+    padding: 0 19px;
+
+    border-radius: 4px;
+
+    font: 500 12px var(--sans);
+
+    transition:
+        background 180ms ease,
+        transform 180ms ease;
+}
+
+.cancel-button {
+    border: 1px solid var(--rule);
+    background: transparent;
+    color: var(--ink);
+}
+
+.cancel-button:hover {
+    background: var(--paper-deep);
+}
+
+.submit-car-button {
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: white;
+}
+
+.submit-car-button:hover {
+    background: var(--ink-soft);
+    transform: translateY(-1px);
+}
+
+.submit-car-button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* ---------- Responsividade ---------- */
+
+@media (max-width: 600px) {
+
+    .my-cars-container {
+        grid-template-columns: 1fr;
+    }
+
+    .add-car-button {
+        width: 100%;
+    }
+
+    .car-modal {
+        width: calc(100% - 20px);
+        max-height: 90vh;
+        border-radius: 14px;
+    }
+
+    .modal-content {
+        padding: 27px 20px;
+    }
+
+    .modal-header h2 {
+        font-size: 32px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-actions {
+        flex-direction: column-reverse;
+    }
+
+    .cancel-button,
+    .submit-car-button {
+        width: 100%;
+    }
+
+}

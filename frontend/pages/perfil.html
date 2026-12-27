@@ -31,11 +31,7 @@
     <!-- Cabeçalho -->
     <header class="topbar">
 
-        <a
-            href="index.html"
-            class="logo"
-            aria-label="AutoMarket — página inicial"
-        >
+        <a href="index.html" class="logo" aria-label="AutoMarket — página inicial">
             Auto<span>Market</span>
         </a>
 
@@ -80,7 +76,6 @@
 
             <div class="profile-photo" id="profile-photo">
 
-                <!-- Será substituído pela fotografia do utilizador -->
                 <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="42"
@@ -126,7 +121,6 @@
 
             </div>
 
-
             <div class="personal-data">
 
                 <div class="data-field">
@@ -164,13 +158,45 @@
         </section>
 
 
+        <!-- Os meus automóveis -->
+        <section class="profile-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="section-label">02 / ANÚNCIOS</p>
+                    <h2>Os meus automóveis</h2>
+                </div>
+
+                <button
+                    type="button"
+                    class="add-car-button"
+                    id="open-car-modal"
+                >
+                    <span aria-hidden="true">+</span>
+                    Adicionar automóvel
+                </button>
+
+            </div>
+
+            <div id="my-cars-container" class="my-cars-container">
+
+                <p class="empty-cars-message">
+                    Ainda não publicou nenhum automóvel.
+                </p>
+
+            </div>
+
+        </section>
+
+
         <!-- Documentos submetidos -->
         <section class="profile-section documents-section">
 
             <div class="section-heading">
 
                 <div>
-                    <p class="section-label">02 / DOCUMENTAÇÃO</p>
+                    <p class="section-label">03 / DOCUMENTAÇÃO</p>
                     <h2>Documentos submetidos</h2>
                 </div>
 
@@ -179,7 +205,6 @@
                 </p>
 
             </div>
-
 
             <div class="documents-grid">
 
@@ -295,6 +320,268 @@
     </main>
 
 
+    <!-- Modal de publicação -->
+    <dialog class="car-modal" id="car-modal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <div>
+                    <p class="section-label">NOVO ANÚNCIO</p>
+                    <h2>Adicionar automóvel<span>.</span></h2>
+                    <p class="modal-description">
+                        Preencha os dados do automóvel que pretende anunciar.
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    class="modal-close"
+                    id="close-car-modal"
+                    aria-label="Fechar janela"
+                >
+                    &times;
+                </button>
+
+            </div>
+
+
+            <form id="add-car-form" enctype="multipart/form-data">
+
+                <!-- Informação principal -->
+                <div class="form-section">
+
+                    <h3>Informação do automóvel</h3>
+
+                    <div class="form-grid">
+
+                        <div class="form-field">
+                            <label for="car-brand">Marca *</label>
+                            <input
+                                type="text"
+                                id="car-brand"
+                                name="marca"
+                                placeholder="Ex.: BMW"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-field">
+                            <label for="car-model">Modelo *</label>
+                            <input
+                                type="text"
+                                id="car-model"
+                                name="modelo"
+                                placeholder="Ex.: Série 1"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-field">
+                            <label for="car-year">Ano *</label>
+                            <input
+                                type="number"
+                                id="car-year"
+                                name="ano"
+                                min="1900"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-field">
+                            <label for="car-kilometers">Quilómetros *</label>
+                            <input
+                                type="number"
+                                id="car-kilometers"
+                                name="quilometros"
+                                min="0"
+                                placeholder="Ex.: 65000"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-field">
+                            <label for="car-price">Preço (€) *</label>
+                            <input
+                                type="number"
+                                id="car-price"
+                                name="preco"
+                                min="0"
+                                step="0.01"
+                                placeholder="Ex.: 21500"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-field">
+                            <label for="car-location">Localidade *</label>
+                            <input
+                                type="text"
+                                id="car-location"
+                                name="localidade"
+                                placeholder="Ex.: Póvoa de Varzim"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Características -->
+                <div class="form-section">
+
+                    <h3>Características</h3>
+
+                    <div class="form-grid">
+
+                        <div class="form-field">
+                            <label for="car-fuel">Combustível *</label>
+                            <select id="car-fuel" name="combustivel" required>
+                                <option value="">Selecionar</option>
+                                <option value="Gasolina">Gasolina</option>
+                                <option value="Gasóleo">Gasóleo</option>
+                                <option value="Híbrido">Híbrido</option>
+                                <option value="Elétrico">Elétrico</option>
+                                <option value="GPL">GPL</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="car-gearbox">Caixa *</label>
+                            <select id="car-gearbox" name="caixa" required>
+                                <option value="">Selecionar</option>
+                                <option value="Manual">Manual</option>
+                                <option value="Automática">Automática</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="car-segment">Segmento</label>
+                            <input
+                                type="text"
+                                id="car-segment"
+                                name="segmento"
+                                placeholder="Ex.: Compacto"
+                            >
+                        </div>
+
+                        <div class="form-field">
+                            <label for="car-engine">Cilindrada (cc)</label>
+                            <input
+                                type="number"
+                                id="car-engine"
+                                name="cilindrada"
+                                min="0"
+                                placeholder="Ex.: 1499"
+                            >
+                        </div>
+
+                        <div class="form-field">
+                            <label for="car-power">Potência (cv)</label>
+                            <input
+                                type="number"
+                                id="car-power"
+                                name="potencia"
+                                min="0"
+                                placeholder="Ex.: 140"
+                            >
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Descrição -->
+                <div class="form-section">
+
+                    <h3>Descrição</h3>
+
+                    <div class="form-field">
+                        <label for="car-description">
+                            Descrição do automóvel
+                        </label>
+
+                        <textarea
+                            id="car-description"
+                            name="descricao"
+                            rows="4"
+                            placeholder="Descreva o estado e as características do automóvel..."
+                        ></textarea>
+                    </div>
+
+                </div>
+
+
+                <!-- Fotografias -->
+                <div class="form-section">
+
+                    <h3>Fotografias</h3>
+
+                    <div class="form-field">
+
+                        <label for="car-images">
+                            Fotografias do automóvel *
+                        </label>
+
+                        <input
+                            type="file"
+                            id="car-images"
+                            name="imagens"
+                            accept="image/jpeg,image/png,image/webp"
+                            multiple
+                            required
+                        >
+
+                        <small>
+                            Pode selecionar até 5 fotografias.
+                            Formatos JPEG, PNG ou WebP. Máximo de 5 MB por imagem.
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Mensagem de estado -->
+                <p
+                    class="form-message"
+                    id="car-form-message"
+                    aria-live="polite"
+                ></p>
+
+
+                <!-- Ações -->
+                <div class="modal-actions">
+
+                    <button
+                        type="button"
+                        class="cancel-button"
+                        id="cancel-car-modal"
+                    >
+                        Cancelar
+                    </button>
+
+                    <button
+    type="button"
+    id="publish-car-button"
+    class="submit-car-button"
+>
+    Publicar automóvel
+</button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </dialog>
+
+
     <!-- Rodapé -->
     <footer class="footer">
 
@@ -305,7 +592,10 @@
         <p>Encontre o caminho certo.</p>
 
     </footer>
-<script src="../js/perfil.js"></script>
+
+
+    <script src="../js/perfil.js"></script>
+
 </body>
 
 </html>
