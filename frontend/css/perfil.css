@@ -592,11 +592,82 @@ button {
 .my-cars-container {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px;
+    gap: 24px;
 }
+
+/* Cartão do automóvel */
+
+.my-car-card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+
+    background: rgba(255, 255, 255, .35);
+
+    transition:
+        transform 200ms ease,
+        border-color 200ms ease,
+        box-shadow 200ms ease;
+}
+
+.my-car-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    box-shadow: 0 12px 30px rgba(20, 36, 56, .07);
+}
+
+/* Fotografia */
+
+.my-car-image {
+    display: block;
+    width: 100%;
+    height: 200px;
+
+    object-fit: cover;
+    background: var(--paper-deep);
+}
+
+/* Informação do automóvel */
+
+.my-car-info {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+
+    padding: 22px;
+}
+
+.my-car-info h3 {
+    color: var(--ink);
+    font: 400 27px/1.2 var(--serif);
+}
+
+.my-car-info p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* Preço */
+
+.my-car-info .my-car-price {
+    margin-top: 8px;
+    color: var(--ink);
+
+    font-size: 23px;
+    font-weight: 600;
+    letter-spacing: -.03em;
+}
+
+/* Mensagem sem anúncios */
 
 .empty-cars-message {
     grid-column: 1 / -1;
+
     padding: 35px 20px;
 
     border: 1px dashed var(--rule);
@@ -606,7 +677,6 @@ button {
     text-align: center;
     font-size: 13px;
 }
-
 
 /* ---------- Estrutura do modal ---------- */
 
@@ -918,4 +988,125 @@ button {
         width: 100%;
     }
 
+}
+
+/* ==========================================
+   AÇÕES DOS MEUS AUTOMÓVEIS
+========================================== */
+
+.my-car-actions {
+    display: flex;
+    gap: 10px;
+    padding: 0 22px 22px;
+}
+
+.edit-car-button,
+.delete-car-button {
+    flex: 1;
+    min-height: 40px;
+    padding: 0 14px;
+
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+
+    font: 500 12px var(--sans);
+
+    transition:
+        background 180ms ease,
+        color 180ms ease,
+        border-color 180ms ease;
+}
+
+/* Botão editar */
+
+.edit-car-button {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: white;
+}
+
+.edit-car-button:hover {
+    background: var(--ink-soft);
+    border-color: var(--ink-soft);
+}
+
+/* Botão eliminar */
+
+.delete-car-button {
+    background: transparent;
+    color: #a33b3b;
+    border-color: #d8bcbc;
+}
+
+.delete-car-button:hover {
+    background: #a33b3b;
+    border-color: #a33b3b;
+    color: white;
+}
+
+/* Estado desativado */
+
+.edit-car-button:disabled,
+.delete-car-button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+/* Responsividade */
+
+@media (max-width: 600px) {
+
+    .my-car-actions {
+        padding: 0 16px 18px;
+    }
+
+}
+
+
+/* ==========================================
+   ESTADO DOS ANÚNCIOS
+========================================== */
+
+.my-car-status {
+    display: inline-block;
+    width: fit-content;
+    margin-top: 8px;
+    padding: 6px 12px;
+    border-radius: 3px;
+    font: 500 11px var(--sans);
+    letter-spacing: 0.5px;
+}
+
+.status-active {
+    background: #e5efe8;
+    color: #356448;
+}
+
+.status-sold {
+    background: #f3e7e7;
+    color: #963f3f;
+}
+
+/* Botão de alteração de estado */
+
+.status-car-button {
+    flex: 1;
+    min-height: 40px;
+    padding: 0 14px;
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    background: transparent;
+    color: var(--ink);
+    font: 500 12px var(--sans);
+    transition: background 180ms ease, color 180ms ease;
+}
+
+.status-car-button:hover {
+    background: var(--ink);
+    color: white;
+}
+
+.status-car-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }

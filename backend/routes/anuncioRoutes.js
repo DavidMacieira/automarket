@@ -8,13 +8,17 @@ const verificarAutenticacao = require("../middleware/authMiddleware");
 // Importar funções do controller
 const {
     criarAnuncio,
-    obterAnuncios
+    obterAnuncios,
+    obterMeusAnuncios,
+    editarAnuncio,
+    eliminarAnuncio,
+    atualizarEstadoAnuncio
 } = require("../controllers/anunciosController");
 
 // Criar router
 const router = express.Router();
 
-// Rota para publicar anúncios
+// Publicar anúncios
 router.post(
     "/",
     verificarAutenticacao,
@@ -22,11 +26,38 @@ router.post(
     criarAnuncio
 );
 
-// Rota para consultar anúncios
+// Consultar todos os anúncios ativos (público)
 router.get(
     "/",
     obterAnuncios
 );
 
+// Consultar anúncios do utilizador autenticado
+router.get(
+    "/meus",
+    verificarAutenticacao,
+    obterMeusAnuncios
+);
+
+// Editar anúncio
+router.put(
+    "/:id",
+    verificarAutenticacao,
+    editarAnuncio
+);
+
+// Eliminar anúncio
+router.delete(
+    "/:id",
+    verificarAutenticacao,
+    eliminarAnuncio
+);
+
+// Alterar estado do anúncio
+router.patch(
+    "/:id/estado",
+    verificarAutenticacao,
+    atualizarEstadoAnuncio
+);
 // Exportar router
 module.exports = router;
