@@ -106,4 +106,5 @@ ALTER TABLE sessions auto_increment =1;  -- esta tabela surgiu automaticamente p
 
 SELECT * FROM utilizadores;
 
-SELECT * FROM Imagens_Anuncios;
+SELECT * FROM Anuncios;
+

@@ -1,60 +1,69 @@
-// Obter o formulário de login
+// ==========================================
+// AUTOMARKET — LOGIN
+// ==========================================
+
+// Obter o formulário de login.
 const formulario = document.getElementById("login-form");
 
-// Detetar o envio do formulário
-formulario.addEventListener("submit", async (evento) => {
+// Verificar se o formulário existe.
+if (formulario) {
 
-    // Impedir o carregamento normal da página
-    evento.preventDefault();
+    // Detetar o envio do formulário.
+    formulario.addEventListener("submit", async (evento) => {
 
-    // Obter os dados introduzidos
-    const email = document.getElementById("email").value;
-    const password = document.getElementById("password").value;
+        // Impedir o carregamento normal da página.
+        evento.preventDefault();
 
-    try {
+        // Obter os dados introduzidos.
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
 
-        // Enviar os dados para o backend
-        const resposta = await fetch(
-            "http://127.0.0.1:3000/api/utilizadores/login",
-            {
-                method: "POST",
+        try {
 
-                // Permitir receber e guardar o cookie da sessão
-                credentials: "include",
+            // Enviar os dados para o backend.
+            const resposta = await fetch(
+                "http://127.0.0.1:3000/api/utilizadores/login",
+                {
+                    method: "POST",
+                    credentials: "include",
 
-                headers: {
-                    "Content-Type": "application/json"
-                },
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
 
-                // Converter os dados para JSON
-                body: JSON.stringify({
-                    email: email,
-                    password: password
-                })
+                    body: JSON.stringify({
+                        email: email,
+                        password: password
+                    })
+                }
+            );
+
+            // Converter a resposta para JSON.
+            const resultado = await resposta.json();
+
+            // Verificar se o login foi bem-sucedido.
+            if (resposta.ok) {
+
+                alert(resultado.mensagem);
+
+                // Redirecionar para o marketplace.
+                window.location.href = "marketplace.html";
+
+            } else {
+
+                // Apresentar mensagem de erro.
+                alert(resultado.mensagem || "Dados de acesso inválidos.");
+
             }
-        );
 
-        // Converter a resposta para JSON
-        const resultado = await resposta.json();
+        } catch (erro) {
 
-        // Verificar se o login foi bem-sucedido
-        if (resposta.ok) {
+            console.error("Erro no login:", erro);
 
-            alert(resultado.mensagem);
+            alert("Não foi possível comunicar com o servidor.");
 
-            // Redirecionar para a página inicial
-            window.location.href = "index.html";
-
-        } else {
-
-            // Apresentar o erro
-            alert(resultado.mensagem);
         }
 
-    } catch (erro) {
+    });
 
-        console.error("Erro no login:", erro);
-
-        alert("Não foi possível comunicar com o servidor.");
-    }
-});
+}

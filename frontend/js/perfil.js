@@ -401,7 +401,7 @@ async function eliminarMeuAnuncio(anuncioId) {
         const resultado = await resposta.json();
 
         if (resposta.status === 401) {
-            window.location.href = "login.html";
+            window.location.href = "index.html";
             return;
         }
 
@@ -459,7 +459,7 @@ async function alterarEstadoAnuncio(anuncioId, estadoAtual) {
         const resultado = await resposta.json();
 
         if (resposta.status === 401) {
-            window.location.href = "login.html";
+            window.location.href = "index.html";
             return;
         }
 
@@ -508,7 +508,7 @@ async function terminarSessao() {
 
         }
 
-        window.location.href = "login.html";
+        window.location.href = "index.html";
 
 
     } catch (erro) {
